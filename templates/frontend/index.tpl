@@ -20,7 +20,10 @@
     </a>
     {/if}
     <div class="container header-inner">
-        <a class="brand" href="#start">{$site.site_name}{if $site.site_subtitle}<small>{$site.site_subtitle}</small>{/if}</a>
+        <a class="brand" href="#start">
+            <span class="brand-text">{$site.site_name}{if $site.site_subtitle}<small>{$site.site_subtitle}</small>{/if}</span>
+            {if $logo_url}<span class="brand-mark" aria-hidden="true"><img src="{$logo_url}" alt=""></span>{/if}
+        </a>
         <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false">
             <span class="sr-only">Menü öffnen</span><span></span><span></span><span></span>
         </button>

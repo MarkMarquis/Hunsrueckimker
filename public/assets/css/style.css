@@ -93,6 +93,28 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.2;
     transition: opacity .3s;
 }
 .brand small { display: block; font: .72rem/1.3 var(--font-sans); letter-spacing: .06em; color: var(--muted); }
+.brand { display: flex; align-items: center; gap: 14px; }
+
+/* Kleines Logo rechts neben dem Schriftzug: nur Tropfen und Biene (der Text unten im
+   Logo wird abgeschnitten). Der Tropfen ragt unten etwas in den Banner hinein.
+   Der Ausschnitt ist auf das aktuelle Logo abgestimmt (Bildfläche 641 × 427 px,
+   Grafik ohne Text: x 218–639, y 0–342). */
+.brand-mark {
+    position: relative; top: 10px;
+    flex: none;
+    height: 80px;
+    aspect-ratio: 421 / 342;
+    overflow: hidden;
+}
+.brand-mark img {
+    width: 152.26%;          /* 641 / 421 */
+    max-width: none;
+    margin-left: -51.78%;    /* 218 / 421 */
+}
+@media (max-width: 560px) {
+    .brand { gap: 10px; }
+    .brand-mark { height: 62px; top: 12px; }
+}
 .site-header.is-solid .brand { opacity: 1; }
 
 .main-nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }

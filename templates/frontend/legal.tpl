@@ -11,7 +11,10 @@
 <body class="legal-page">
 <header class="site-header is-solid">
     <div class="container header-inner">
-        <a class="brand" href="./">{$site.site_name}{if $site.site_subtitle}<small>{$site.site_subtitle}</small>{/if}</a>
+        <a class="brand" href="./">
+            <span class="brand-text">{$site.site_name}{if $site.site_subtitle}<small>{$site.site_subtitle}</small>{/if}</span>
+            {if $logo_url}<span class="brand-mark" aria-hidden="true"><img src="{$logo_url}" alt=""></span>{/if}
+        </a>
         <a class="back-link" href="./">&larr; Zur Startseite</a>
     </div>
 </header>
