@@ -15,6 +15,6 @@
         </label>
         <button class="btn btn-primary btn-block" type="submit">Anmelden</button>
     </form>
-    <p class="muted small"><a href="../">&larr; Zurück zur Webseite</a></p>
+    <p class="muted small"><a href="reset.php">Passwort vergessen?</a> · <a href="../">&larr; Zurück zur Webseite</a></p>
 </div>
 {/block}

@@ -10,3 +10,4 @@
 !/public/uploads/.htaccess
 /config/config.local.php
 .DS_Store
+/data/passwort-reset.txt
