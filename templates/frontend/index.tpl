@@ -13,6 +13,12 @@
 <body class="{if $slides}has-hero-image{/if}{if $logo_url} has-badge{/if}">
 
 <header class="site-header" id="top">
+    {if $logo_url}
+    {* Logo auf einer Welle des Kopfzeilen-Hintergrunds; blendet beim Scrollen aus *}
+    <a class="hero-badge" href="#start" aria-label="{$site.site_name} – zum Seitenanfang">
+        <img src="{$logo_url}" alt="Logo {$site.site_name}">
+    </a>
+    {/if}
     <div class="container header-inner">
         <a class="brand" href="#start">{$site.site_name}{if $site.site_subtitle}<small>{$site.site_subtitle}</small>{/if}</a>
         <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false">
@@ -31,7 +37,7 @@
 </header>
 
 <main>
-    {* ---------- Banner: Bildwechsler, Logo im rechteckigen Feld, aktuelle Meldung ---------- *}
+    {* ---------- Banner: Bildwechsler, aktuelle Meldung ---------- *}
     <section id="start" class="hero{if $slides} hero--image{/if}"{if $slides|count > 1} aria-roledescription="carousel" aria-label="Bilder"{/if}>
         {if $slides}
         <div class="hero-slides">
@@ -42,11 +48,6 @@
         </div>
         {/if}
 
-        {if $logo_url}
-        <a class="hero-badge" href="#start" aria-label="{$site.site_name} – zum Seitenanfang">
-            <img src="{$logo_url}" alt="Logo {$site.site_name}">
-        </a>
-        {/if}
 
         <div class="container hero-inner{if $hero_news} hero-inner--split{/if}">
             <div class="hero-brand">

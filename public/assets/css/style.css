@@ -22,6 +22,7 @@
     --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
     --header-h: 68px;
+    --header-glass: rgba(251, 247, 239, .62);   /* Kopfzeile ganz oben (halbtransparent) */
     --radius: 4px;
     --shadow: 0 1px 2px rgba(31, 28, 24, .08), 0 8px 24px rgba(31, 28, 24, .08);
 }
@@ -75,6 +76,8 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.2;
     height: var(--header-h);
     transition: background-color .3s, box-shadow .3s;
 }
+/* Ganz oben: halbtransparenter heller Hintergrund, damit die Navigation hervortritt */
+.has-hero-image .site-header:not(.is-solid) { background: var(--header-glass); }
 .site-header.is-solid {
     background: rgba(246, 241, 231, .97);
     box-shadow: 0 1px 0 var(--line);
@@ -163,12 +166,7 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.2;
 .hero--image .hero-subtitle, .hero--image .hero-slogan { text-shadow: 0 1px 8px rgba(0,0,0,.7); }
 
 /* Navigation über dem Bannerfoto (noch nicht gescrollt) hell darstellen */
-.has-hero-image .site-header:not(.is-solid) .main-nav a { color: var(--white); text-shadow: 0 1px 6px rgba(0,0,0,.6); }
-.has-hero-image .site-header:not(.is-solid) .main-nav a:hover,
-.has-hero-image .site-header:not(.is-solid) .main-nav a.is-active { color: #f7b544; border-bottom-color: #f7b544; }
-.has-hero-image .site-header:not(.is-solid) .nav-toggle span:not(.sr-only) { background: var(--white); }
-.has-hero-image .site-header:not(.is-solid) .brand { color: var(--white); }
-.has-hero-image .site-header:not(.is-solid) .brand small { color: #e0d4bf; }
+.has-hero-image .site-header:not(.is-solid) .main-nav a { text-shadow: 0 0 10px rgba(255,253,248,.7); }
 .hero-inner { position: relative; }
 .hero-inner { display: flex; flex-direction: column; align-items: center; }
 
@@ -519,28 +517,35 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.2;
 }
 .hero-inner { z-index: 2; }
 
-/* Logo oben links in einem rechteckigen Feld, über Kopfzeile und Bannerrand gelegt */
+/* Logo oben links: steht auf einer Welle, die aus der Kopfzeile nach unten wächst.
+   Maße je Bildschirmbreite über die Variablen unten. */
 .hero-badge {
+    --logo-w: 190px;     /* Breite des Logos */
+    --flare: 80px;       /* Breite des geschwungenen Übergangs links und rechts */
+    --depth: 92px;       /* wie weit die Welle unter die Kopfzeile reicht */
+    --logo-top: 6px;
     position: absolute;
-    z-index: 60;
-    top: 10px;
-    left: max(16px, calc((100vw - 1140px) / 2 + 16px));
-    width: 190px;
-    padding: 13px 14px;
-    border-radius: 4px;
-    background: var(--paper);
-    display: grid; place-items: center;
-    box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--accent), 0 14px 36px rgba(0,0,0,.45);
-    transition: transform .25s ease;
+    z-index: 1;
+    top: 0;
+    left: calc(max(16px, (100vw - 1140px) / 2 + 16px) - var(--flare));
+    width: calc(var(--logo-w) + 2 * var(--flare));
+    height: calc(var(--header-h) + var(--depth));
+    padding: var(--logo-top) var(--flare) 0;
+    transition: opacity .3s, visibility .3s;
 }
-.hero-badge::after {
-    /* feiner innerer Ring */
-    content: ""; position: absolute; inset: 8px; border-radius: 2px;
-    border: 1px solid rgba(168,90,6,.45);
-    pointer-events: none;
+.hero-badge::before {
+    /* die Welle: schließt nahtlos unten an die Kopfzeile an */
+    content: ""; position: absolute; z-index: -1;
+    left: 0; right: 0; top: var(--header-h); height: var(--depth);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 350 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0C48 0 52 100 112 100H238C298 100 302 0 350 0Z' fill='rgb(251,247,239)' fill-opacity='.62'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
-.hero-badge:hover { transform: rotate(-2deg) scale(1.03); }
-.hero-badge img { display: block; width: 100%; height: auto; }
+.hero-badge img { display: block; width: 100%; height: auto; transition: transform .25s ease; }
+.hero-badge:hover img { transform: rotate(-2deg) scale(1.03); }
+
+/* Beim Scrollen: Welle und großes Logo ausblenden, Kopfzeile wird deckend */
+.site-header.is-solid .hero-badge,
+.site-header:has(.main-nav.is-open) .hero-badge { opacity: 0; visibility: hidden; pointer-events: none; }
+.header-inner { position: relative; z-index: 2; }
 
 /* Solange das Logo sichtbar ist, den Schriftzug in der Kopfzeile ausblenden */
 .has-badge .site-header:not(.is-solid) .brand { opacity: 0; pointer-events: none; }
@@ -593,21 +598,20 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.2;
 /* Tablet & Handy */
 @media (max-width: 959px) {
     .hero { padding-top: calc(var(--header-h) + 120px); }
-    .hero-badge { width: 155px; padding: 10px 11px; }
+    .hero-badge { --logo-w: 155px; --flare: 66px; --depth: 70px; }
 }
 @media (max-width: 820px) {
     .hero-arrow { display: none; }
 }
 @media (max-width: 560px) {
     .hero { min-height: 100svh; padding: calc(var(--header-h) + 72px) 0 56px; }
-    .hero-badge { top: 8px; left: 12px; width: 115px; padding: 7px 8px;
-        box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--accent), 0 10px 24px rgba(0,0,0,.45); }
-    .hero-badge::after { inset: 6px; }
+    .hero-badge { --logo-w: 115px; --flare: 50px; --depth: 44px; --logo-top: 4px;
+        left: calc(12px - var(--flare)); }
     .hero-dots { bottom: 16px; }
     .hero-title { font-size: 1.9rem; }
 }
 @media (max-width: 560px) and (max-height: 700px) {
-    .hero-badge { width: 100px; padding: 6px 7px; }
+    .hero-badge { --logo-w: 100px; --depth: 34px; }
     .hero { padding-top: calc(var(--header-h) + 40px); }
 }
 
